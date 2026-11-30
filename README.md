@@ -4,7 +4,7 @@
 
 ## 在线运行与源码
 
-- 在线试玩：https://aka.doubaocdn.com/s/dMA3QjDJ8r
+- 在线游玩：https://mlmlwmc.prod.page
 - 完整源码（纯文本）：https://aka.doubaocdn.com/s/lyU6JRR6gV
 
 ## 功能
@@ -17,7 +17,7 @@
 
 ## 运行方式
 
-用浏览器直接打开源码文件即可；首次运行需要联网加载 Three.js CDN。
+用浏览器直接打开源码文件或者访问链接https://mlmlwmc.prod.page；首次运行需要联网加载 Three.js CDN。
 
 ## 许可
 
