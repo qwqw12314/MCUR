@@ -2,6 +2,11 @@
 
 网页版方块沙盒体素游戏，单文件 HTML（HTML + CSS + 原生 JavaScript + Three.js）。
 
+## 在线运行与源码
+
+- 在线试玩：https://aka.doubaocdn.com/s/dMA3QjDJ8r
+- 完整源码（纯文本）：https://aka.doubaocdn.com/s/lyU6JRR6gV
+
 ## 功能
 
 - 主菜单、设置、暂停菜单
@@ -12,7 +17,7 @@
 
 ## 运行方式
 
-用浏览器直接打开 `voxel-block-world.html` 即可；首次运行需要联网加载 Three.js CDN。
+用浏览器直接打开源码文件即可；首次运行需要联网加载 Three.js CDN。
 
 ## 许可
 
