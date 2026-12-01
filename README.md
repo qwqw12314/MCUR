@@ -6,6 +6,7 @@
 
 - 在线游玩：https://mc.mlmlwmc.prod.page
 - 完整源码：`voxel-block-world.html`，用浏览器直接打开即可；首次运行需要联网加载 Three.js CDN。
+- 最新源码备份（与本地最新版 SHA256 一致）：https://aka.doubaocdn.com/s/FOfielvbmw
 
 ## 功能
 
