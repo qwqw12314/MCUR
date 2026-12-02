@@ -15,6 +15,16 @@
   .panel { background:rgba(16,22,38,.92); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:24px; width:min(420px,90vw); max-height:86vh; overflow-y:auto; box-shadow:0 12px 40px rgba(0,0,0,.5); }
   h1.title { font-size:34px; letter-spacing:4px; margin-bottom:6px; text-align:center; color:#fff; text-shadow:0 2px 0 #2a4d2a, 0 4px 12px rgba(0,0,0,.6); }
   .subtitle { text-align:center; color:#9db4d6; font-size:13px; margin-bottom:22px; letter-spacing:2px; }
+  /* 主菜单：Java 版宽按钮布局 */
+  #screen-menu .panel { background:transparent; border:0; box-shadow:none; width:min(520px,92vw); padding:0; }
+  #screen-menu .title { font-size:min(46px,11vw); letter-spacing:6px; margin:0 0 10px; font-weight:900; color:#f4f4f4; text-shadow:3px 3px 0 #3a3a3a, 5px 5px 0 rgba(0,0,0,.35), 0 8px 18px rgba(0,0,0,.55); }
+  #screen-menu .subtitle { color:#d8d8d8; font-size:15px; letter-spacing:3px; text-shadow:1px 1px 0 #000; margin-bottom:34px; }
+  .menu-stack { width:100%; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .mc-btn.menu-main-btn { width:min(430px,86vw); min-height:48px; }
+  .menu-bottom { display:flex; gap:12px; width:min(430px,86vw); }
+  .menu-bottom .mc-btn { flex:1; margin:0; }
+  .mc-btn.disabled { background:#777; color:#ddd; opacity:.82; }
+  .mc-btn.disabled:hover { background:#777; }
   h2 { font-size:18px; margin-bottom:14px; color:#fff; }
   button.btn { display:block; width:100%; padding:13px; margin:8px 0; border:0; border-radius:10px; background:#3f7d43; color:#fff; font-size:16px; cursor:pointer; transition:filter .15s; }
   button.btn:hover { filter:brightness(1.15); }
@@ -26,10 +36,20 @@
   label.field { display:block; font-size:13px; color:#b9c9e2; margin-top:8px; }
   .row { display:flex; gap:10px; align-items:center; justify-content:space-between; }
   .row label { font-size:14px; }
-  .save-item { display:flex; justify-content:space-between; align-items:center; gap:10px; background:rgba(255,255,255,.06); border-radius:10px; padding:12px; margin:8px 0; }
-  .save-item .meta { font-size:12px; color:#9db4d6; margin-top:3px; }
+  #screen-saves .panel { background:transparent; border:0; box-shadow:none; width:min(560px,94vw); padding:0; }
+  .world-list { display:flex; flex-direction:column; gap:10px; width:100%; overflow-y:auto; padding:4px; }
+  .save-item { display:flex; align-items:center; gap:12px; background:rgba(18,23,34,.78); border:2px solid #555; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:10px; padding:10px; margin:0; color:#eee; cursor:pointer; }
+  .save-item.selected { border-color:#fff; background:rgba(86,132,210,.28); }
+  .world-thumb { width:64px; height:64px; flex:0 0 64px; border:2px solid #444; border-radius:6px; background:linear-gradient(135deg,#6fb36a 0%,#8a6a45 55%,#5d7fb8 100%); image-rendering:pixelated; }
+  .save-item[data-mode="creative"] .world-thumb { background:linear-gradient(135deg,#7fb7e8,#8b79c9); }
+  .save-item[data-mode="spectator"] .world-thumb { background:linear-gradient(135deg,#777,#333); }
+  .save-item .meta { font-size:12px; color:#c7d3e6; margin-top:4px; }
   .save-item .info { flex:1; min-width:0; }
-  .save-item .name { font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .save-item .name { font-size:16px; color:#fff; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .world-form { margin-top:16px; }
+  .world-actions { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px; }
+  .world-actions .mc-btn { margin:0; }
+  #save-search { margin:10px 0 14px; }
   .save-actions { display:flex; gap:8px; }
   .empty-tip { text-align:center; color:#8aa0c2; font-size:13px; padding:18px 0; }
   .back-link { margin-top:14px; text-align:center; }
@@ -132,6 +152,8 @@
   .cat-row { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; max-height:72px; overflow-y:auto; }
   .cat-btn { padding:5px 9px; background:#999; border:2px solid #555; color:#fff; font-size:11px; cursor:pointer; font-family:inherit; }
   .cat-btn.on { background:#4f7fa8; }
+  .creative-search-row { margin:8px 0 2px; }
+  #creative-search { width:100%; margin:0; }
   .creative-grid { display:grid; grid-template-columns:repeat(9,38px); gap:2px; max-height:46vh; overflow-y:auto; margin:8px 0; }
   .craft-area { display:flex; align-items:center; justify-content:center; gap:18px; margin:10px 0; }
   .craft-grid { grid-template-columns:repeat(3,38px) !important; }
@@ -152,8 +174,15 @@
   <div class="panel">
     <h1 class="title">方块世界</h1>
     <div class="subtitle">BLOCK REALM · 体素沙盒</div>
-    <button class="btn" id="btn-open-saves">选择存档 / 新建世界</button>
-    <button class="btn secondary" id="btn-menu-settings">设置</button>
+    <div class="menu-stack">
+      <button class="mc-btn menu-main-btn" id="btn-open-saves">单人游戏</button>
+      <button class="mc-btn menu-main-btn disabled" id="btn-multiplayer" disabled>多人游戏</button>
+      <button class="mc-btn menu-main-btn disabled" id="btn-realms" disabled>联机存档</button>
+      <div class="menu-bottom">
+        <button class="mc-btn" id="btn-menu-settings">选项…</button>
+        <button class="mc-btn" id="btn-exit">退出游戏</button>
+      </div>
+    </div>
     <div class="err-box" id="cdn-error"></div>
   </div>
 </div>
@@ -161,22 +190,31 @@
 <!-- 存档界面 -->
 <div id="screen-saves" class="screen">
   <div class="panel">
-    <h2>存档列表</h2>
-    <div id="save-list"></div>
+    <h2>选择世界</h2>
+    <input type="text" id="save-search" maxlength="20" placeholder="搜索世界名称">
+    <div id="save-list" class="world-list"></div>
     <div class="empty-tip" id="save-empty">暂无存档，可在下方新建世界</div>
-    <h2 style="margin-top:18px">新建世界</h2>
-    <label class="field">世界名称</label>
-    <input type="text" id="new-name" maxlength="20" placeholder="例如：丘陵家园">
-    <label class="field">世界种子（留空随机）</label>
-    <input type="text" id="new-seed" maxlength="32" placeholder="可选字符串">
-    <label class="field">游戏模式</label>
-    <select id="new-mode">
-      <option value="survival">生存模式</option>
-      <option value="creative">创造模式</option>
-      <option value="spectator">旁观模式</option>
-    </select>
-    <button class="btn" id="btn-create">创建并进入</button>
-    <div class="back-link"><button class="btn secondary small" id="btn-saves-back">返回主菜单</button></div>
+    <div class="world-form">
+      <h2>新建世界</h2>
+      <label class="field">世界名称</label>
+      <input type="text" id="new-name" maxlength="20" placeholder="例如：丘陵家园">
+      <label class="field">世界种子（留空随机）</label>
+      <input type="text" id="new-seed" maxlength="32" placeholder="可选字符串">
+      <label class="field">游戏模式</label>
+      <select id="new-mode">
+        <option value="survival">生存模式</option>
+        <option value="creative">创造模式</option>
+        <option value="spectator">旁观模式</option>
+      </select>
+    </div>
+    <div class="world-actions">
+      <button class="mc-btn" id="btn-enter-selected">进入选中的世界</button>
+      <button class="mc-btn" id="btn-create">创建新的世界</button>
+      <button class="mc-btn" id="btn-edit-save">编辑</button>
+      <button class="mc-btn danger" id="btn-delete-selected">删除</button>
+      <button class="mc-btn" id="btn-rebuild-save">重建</button>
+      <button class="mc-btn" id="btn-saves-back">返回</button>
+    </div>
   </div>
 </div>
 
@@ -274,6 +312,7 @@
   <div class="mc-window" style="width:min(600px,94vw);">
     <div class="mc-title">创造模式物品栏</div>
     <div id="creative-cats" class="cat-row"></div>
+    <div class="creative-search-row"><input type="text" id="creative-search" maxlength="20" placeholder="搜索物品"></div>
     <div id="creative-grid" class="creative-grid"></div>
     <div style="text-align:center;margin-top:8px;color:#555;font-size:11px;">点击方块放入当前快捷栏 · E 关闭</div>
     <div style="text-align:center;margin-top:8px;"><button class="mc-btn small" id="btn-creative-close">完成</button></div>
@@ -451,6 +490,7 @@ const BLOCK_LIST = [
   ["SUGAR_CANE","甘蔗","SUGAR_CANE","自然"],
   ["BAMBOO","竹子","BAMBOO","自然"],
   ["GLASS","玻璃","GLASS","建筑"],
+  ["LIQUID_GLASS","液态玻璃","LIQUID_GLASS","建筑"],
   ["BEACON","信标","BEACON","功能"],
   ["DISPENSER","发射器","DISPENSER","功能"],
   ["DROPPER","投掷器","DROPPER","功能"],
@@ -530,6 +570,9 @@ BLOCK_LIST.forEach((d,i)=>{
   BLOCK_CAT[id] = d[3];
 });
 const BLOCK_COUNT = BLOCK_LIST.length;
+const VEIN_MINER_IDS = new Set(BLOCK_LIST.filter(d => /(_ORE$|^LOG$|_LOG$)/.test(d[0])).map(d => BLOCK[d[0]]));
+const VEIN_MINER_LIMIT = 32;
+const TRANSPARENT_BLOCKS = new Set([BLOCK.GLASS, BLOCK.LIQUID_GLASS]);
 const HOTBAR_BLOCKS = [BLOCK.GRASS, BLOCK.DIRT, BLOCK.STONE, BLOCK.COBBLE, BLOCK.PLANK, BLOCK.LOG, BLOCK.LEAVES, BLOCK.BRICK, BLOCK.GOLD];
 
 const LS_SETTINGS = "blockrealm.settings.v1";
@@ -605,6 +648,7 @@ function newSave(name, seedStr, mode){
     id: id, name: name, seed: seedNum, seedText: seedStr || String(seedNum),
     mode: mode,
     time: 0,
+    createdAt: Date.now(),
     player: { x:0.5, y:40, z:0.5, yaw:0, pitch:0, mode: mode },
     edits: {}
   };
@@ -738,6 +782,7 @@ ts("CACTUS_TOP",{p:"rings",c:[100,160,90],ring:[70,130,60]});
 ts("SUGAR_CANE",{p:"vertical",c:[150,200,120],s:[110,170,90],step:4});
 ts("BAMBOO",{p:"vertical",c:[130,180,80],s:[90,140,50],step:5});
 ts("GLASS",{p:"glass"});
+ts("LIQUID_GLASS",{p:"liquidGlass"});
 ts("BEACON",{p:"gem",c:[200,220,230],s:[250,255,255]});
 ts("DISPENSER",{p:"icon",c:[110,110,114],a:[60,60,64]});
 ts("DROPPER",{p:"icon",c:[120,116,110],a:[70,66,62]});
@@ -894,6 +939,14 @@ function glassTex(ctx){
   ctx.fillStyle="#ffffff"; ctx.fillRect(3,3,3,1); ctx.fillRect(10,10,3,1);
   ctx.strokeStyle="#eef6ff"; ctx.lineWidth=1; ctx.strokeRect(0,0,16,16);
 }
+function liquidGlassTex(ctx){
+  ctx.fillStyle="#8fdfea"; ctx.fillRect(0,0,16,16);
+  ctx.fillStyle="rgba(255,255,255,.55)";
+  ctx.fillRect(2,3,10,1); ctx.fillRect(4,8,10,1); ctx.fillRect(2,13,8,1);
+  ctx.fillStyle="rgba(70,170,190,.35)";
+  ctx.fillRect(1,6,14,1); ctx.fillRect(3,11,12,1);
+  ctx.strokeStyle="#e8fbff"; ctx.lineWidth=1; ctx.strokeRect(0,0,16,16);
+}
 function iconTex(ctx,c,a){
   ctx.fillStyle=rgb(c); ctx.fillRect(0,0,16,16);
   ctx.fillStyle=rgb(a); ctx.fillRect(3,3,10,10);
@@ -940,6 +993,7 @@ function drawSpec(ctx,s){
     case "checker": checkerTex(ctx,s.c,s.s,s.size); break;
     case "hay": hayTex(ctx); break;
     case "glass": glassTex(ctx); break;
+    case "liquidGlass": liquidGlassTex(ctx); break;
     case "icon": iconTex(ctx,s.c,s.a); break;
     case "books": booksTex(ctx); break;
     case "target": targetTex(ctx); break;
@@ -1130,12 +1184,34 @@ function rebuildChunkMesh(ch){
     ch.mesh.geometry.dispose();
     ch.mesh = null;
   }
-  const pos=[], norm=[], uv=[], idx=[];
-  let vi=0;
+  if (ch.meshTrans){
+    scene.remove(ch.meshTrans);
+    ch.meshTrans.geometry.dispose();
+    ch.meshTrans = null;
+  }
+  const opaque = { pos:[], norm:[], uv:[], idx:[] };
+  const transparent = { pos:[], norm:[], uv:[], idx:[] };
+  let opaqueVi = 0, transparentVi = 0;
+  const makeMesh = (arr, material)=>{
+    if (!arr.pos.length) return null;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(arr.pos,3));
+    geo.setAttribute("normal", new THREE.Float32BufferAttribute(arr.norm,3));
+    geo.setAttribute("uv", new THREE.Float32BufferAttribute(arr.uv,2));
+    geo.setIndex(arr.idx);
+    geo.computeBoundingSphere();
+    geo.computeBoundingBox();
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.matrixAutoUpdate = false;
+    scene.add(mesh);
+    return mesh;
+  };
   const { data, cx, cz } = ch;
   for(let y=0;y<WORLD_H;y++) for(let bz=0;bz<CHUNK;bz++) for(let bx=0;bx<CHUNK;bx++){
     const id = data[bx+bz*CHUNK+y*CHUNK*CHUNK];
     if (id===BLOCK.AIR) continue;
+    const target = TRANSPARENT_BLOCKS.has(id) ? transparent : opaque;
+    let targetVi = target === transparent ? transparentVi : opaqueVi;
     for(let f=0;f<6;f++){
       const d = FACES[f].dir;
       const nx=bx+d[0], ny=y+d[1], nz=bz+d[2];
@@ -1145,7 +1221,7 @@ function rebuildChunkMesh(ch){
       } else {
         neighbor = data[nx+nz*CHUNK+ny*CHUNK*CHUNK];
       }
-      if (neighbor!==BLOCK.AIR) continue; // 隐藏面剔除
+      if (neighbor!==BLOCK.AIR && !(TRANSPARENT_BLOCKS.has(neighbor) && neighbor!==id)) continue; // 透明方块相邻时保留可见面
       const tex = faceTex(id, f);
       const col = tex % ATLAS_COLS, row = Math.floor(tex / ATLAS_COLS);
       const u0 = col/ATLAS_COLS, u1=(col+1)/ATLAS_COLS;
@@ -1153,26 +1229,17 @@ function rebuildChunkMesh(ch){
       const corners = FACES[f].corners;
       for(let c=0;c<4;c++){
         const cp = corners[c];
-        pos.push(cx*CHUNK+bx+cp[0], y+cp[1], cz*CHUNK+bz+cp[2]);
-        norm.push(d[0],d[1],d[2]);
-        uv.push(c===0||c===3 ? u0 : u1, (c<2?vBot:vTop));
+        target.pos.push(cx*CHUNK+bx+cp[0], y+cp[1], cz*CHUNK+bz+cp[2]);
+        target.norm.push(d[0],d[1],d[2]);
+        target.uv.push(c===0||c===3 ? u0 : u1, (c<2?vBot:vTop));
       }
-      idx.push(vi,vi+1,vi+2, vi,vi+2,vi+3);
-      vi+=4;
+      target.idx.push(targetVi,targetVi+1,targetVi+2, targetVi,targetVi+2,targetVi+3);
+      targetVi+=4;
+      if (target === transparent) transparentVi = targetVi; else opaqueVi = targetVi;
     }
   }
-  if (pos.length===0) return;
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos,3));
-  geo.setAttribute("normal", new THREE.Float32BufferAttribute(norm,3));
-  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv,2));
-  geo.setIndex(idx);
-  // 显式计算包围体，避免渲染期自动计算在移动端出现异常 culling
-  geo.computeBoundingSphere();
-  geo.computeBoundingBox();
-  ch.mesh = new THREE.Mesh(geo, worldMaterial);
-  ch.mesh.matrixAutoUpdate = false;
-  scene.add(ch.mesh);
+  ch.mesh = makeMesh(opaque, worldMaterial);
+  ch.meshTrans = makeMesh(transparent, transparentMaterial);
 }
 
 function loadChunk(cx,cz){
@@ -1187,6 +1254,7 @@ function unloadChunk(key){
   const ch = chunks.get(key);
   if (!ch) return;
   if (ch.mesh){ scene.remove(ch.mesh); ch.mesh.geometry.dispose(); }
+  if (ch.meshTrans){ scene.remove(ch.meshTrans); ch.meshTrans.geometry.dispose(); }
   chunks.delete(key);
 }
 
@@ -1443,7 +1511,7 @@ function sfxStep(){ ensureAudio(); playTone(120, 0.05, "sine", 0.08); }
 /* ============================================================
  * 9. 渲染器 / 场景初始化
  * ============================================================ */
-let worldMaterial=null, highlightBox=null;
+let worldMaterial=null, transparentMaterial=null, highlightBox=null, sunLight=null;
 function initThree(){
   renderer = new THREE.WebGLRenderer({ antialias:false, powerPreference:"low-power" });
   applyQuality();
@@ -1458,9 +1526,9 @@ function initThree(){
 
   hemiLight = new THREE.HemisphereLight(0xbfd8ff, 0x55603a, 0.9);
   scene.add(hemiLight);
-  const sun = new THREE.DirectionalLight(0xffffff, 0.75);
-  sun.position.set(40,80,20);
-  scene.add(sun);
+  sunLight = new THREE.DirectionalLight(0xfff4df, 0.75);
+  sunLight.position.set(40,80,20);
+  scene.add(sunLight);
 
   const atlasC = buildAtlas();
   atlasTex = new THREE.CanvasTexture(atlasC);
@@ -1473,6 +1541,7 @@ function initThree(){
   Object.keys(ICON_CACHE).forEach(k => delete ICON_CACHE[k]);
   renderHotbar();
   worldMaterial = new THREE.MeshLambertMaterial({ map: atlasTex });
+  transparentMaterial = new THREE.MeshLambertMaterial({ map: atlasTex, transparent:true, opacity:0.5, depthWrite:false, side:THREE.DoubleSide });
 
   // 准星瞄准方块的高亮线框
   highlightBox = new THREE.LineSegments(
@@ -1581,29 +1650,45 @@ function exitToMenu(){
 }
 
 /* ---------- 存档列表渲染 ---------- */
+let selectedSaveId = null;
+function formatSaveDate(ts){
+  if (!ts) return "未知时间";
+  const d = new Date(ts);
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function selectedSave(){
+  if (selectedSaveId && saves[selectedSaveId]) return saves[selectedSaveId];
+  return Object.values(saves)[0] || null;
+}
 function renderSaveList(){
   const list = document.getElementById("save-list");
+  const search = document.getElementById("save-search").value.trim().toLowerCase();
   list.innerHTML = "";
-  const ids = Object.keys(saves);
-  document.getElementById("save-empty").style.display = ids.length ? "none" : "block";
-  ids.forEach(id=>{
-    const s = saves[id];
+  const entries = Object.entries(saves).filter(([, s])=> !search || s.name.toLowerCase().includes(search));
+  document.getElementById("save-empty").style.display = entries.length ? "none" : "block";
+  if (entries.length && (!selectedSaveId || !saves[selectedSaveId])) selectedSaveId = entries[0][0];
+  entries.forEach(([id, s])=>{
+    const mode = normalizeMode(s.mode);
     const div = document.createElement("div");
-    div.className = "save-item";
+    div.className = "save-item" + (id===selectedSaveId ? " selected" : "");
+    div.dataset.mode = mode;
+    const thumb = document.createElement("div");
+    thumb.className = "world-thumb";
     const info = document.createElement("div");
     info.className = "info";
     const nm = document.createElement("div"); nm.className="name"; nm.textContent = s.name;
     const meta = document.createElement("div"); meta.className="meta";
-    const modeName = ({survival:"生存", creative:"创造", spectator:"旁观"})[normalizeMode(s.mode)];
-    meta.textContent = modeName + " · 种子 " + (s.seedText || s.seed || "?") + " · 方块修改 " + Object.keys(s.edits || {}).length;
+    const modeName = ({survival:"生存模式", creative:"创造模式", spectator:"旁观模式"})[mode];
+    const editCount = Object.keys(s.edits || {}).length;
+    meta.textContent = `${formatSaveDate(s.createdAt || s.time)} · ${modeName} · 网页版 · 修改方块 ${editCount}`;
     info.appendChild(nm); info.appendChild(meta);
-    const acts = document.createElement("div"); acts.className="save-actions";
-    const enter = document.createElement("button"); enter.className="btn small"; enter.textContent="进入";
-    enter.onclick = ()=> startGame(s);
-    const del = document.createElement("button"); del.className="btn small danger"; del.textContent="删除";
-    del.onclick = ()=>{ if (confirm("确定删除存档「"+s.name+"」？")){ deleteSave(id); renderSaveList(); } };
-    acts.appendChild(enter); acts.appendChild(del);
-    div.appendChild(info); div.appendChild(acts);
+    const enter = document.createElement("button");
+    enter.className = "mc-btn small";
+    enter.textContent = "进入";
+    enter.onclick = (e)=>{ e.stopPropagation(); startGame(s); };
+    div.onclick = ()=>{ selectedSaveId = id; renderSaveList(); };
+    div.appendChild(thumb); div.appendChild(info); div.appendChild(enter);
     list.appendChild(div);
   });
 }
@@ -1615,6 +1700,11 @@ function bindUI(){
   // 主菜单
   document.getElementById("btn-open-saves").onclick = ()=>{ renderSaveList(); showScreen("screen-saves"); };
   document.getElementById("btn-menu-settings").onclick = ()=>{ settingsBackTarget="screen-menu"; openSettings(); };
+  const menuNotice = document.getElementById("cdn-error");
+  const showMenuNotice = (msg)=>{ menuNotice.textContent = msg; menuNotice.style.display = "block"; };
+  document.getElementById("btn-multiplayer").onclick = ()=> showMenuNotice("当前是单机网页版，暂无多人联机入口。");
+  document.getElementById("btn-realms").onclick = ()=> showMenuNotice("当前是单机网页版，暂无联机存档入口。");
+  document.getElementById("btn-exit").onclick = ()=> showMenuNotice("网页版不能强制关闭浏览器页面，可手动关闭标签页。");
   document.getElementById("btn-saves-back").onclick = ()=> showScreen("screen-menu");
 
   // 新建世界
@@ -1627,10 +1717,46 @@ function bindUI(){
     document.getElementById("new-seed").value = "";
     startGame(s);
   };
+  document.getElementById("btn-enter-selected").onclick = ()=>{
+    const s = selectedSave();
+    if (s) startGame(s); else showMenuNotice("请先选择一个世界。");
+  };
+  document.getElementById("btn-edit-save").onclick = ()=>{
+    const s = selectedSave();
+    if (!s) return;
+    const name = prompt("世界名称", s.name);
+    if (name === null) return;
+    const value = name.trim();
+    if (!value) return;
+    s.name = value;
+    persistSaves();
+    renderSaveList();
+  };
+  document.getElementById("btn-delete-selected").onclick = ()=>{
+    const s = selectedSave();
+    if (!s) return;
+    if (confirm("确定删除存档「" + s.name + "」？")){
+      deleteSave(selectedSaveId);
+      selectedSaveId = null;
+      renderSaveList();
+    }
+  };
+  document.getElementById("btn-rebuild-save").onclick = ()=>{
+    const s = selectedSave();
+    if (!s) return;
+    if (confirm("重建会清空已修改方块并回到出生点。")){
+      s.edits = {};
+      s.player = { x:0.5, y:40, z:0.5, yaw:0, pitch:0, mode:normalizeMode(s.mode) };
+      persistSaves();
+      renderSaveList();
+    }
+  };
+  document.getElementById("save-search").oninput = ()=> renderSaveList();
   document.querySelectorAll("#mode-row .mode-btn").forEach(btn=>{
     btn.onclick = ()=> setGameMode(btn.dataset.mode);
   });
   document.getElementById("btn-creative-close").onclick = closeCreative;
+  document.getElementById("creative-search").oninput = (e)=>{ creativeQuery = e.target.value; renderCreative(); };
   document.getElementById("btn-craft-close").onclick = closeCrafting;
 
   // 设置返回
@@ -1742,12 +1868,36 @@ function requestLock(){
   } catch(e){}
 }
 
+function veinMine(startX, startY, startZ, targetId){
+  const queue = [[startX, startY, startZ]];
+  const seen = new Set([startX + "," + startY + "," + startZ]);
+  const neighbors = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  let mined = 0;
+  while (queue.length && mined < VEIN_MINER_LIMIT){
+    const [x,y,z] = queue.pop();
+    if (blockAt(x,y,z) !== targetId) continue;
+    setBlock(x,y,z,BLOCK.AIR,true);
+    if (gameMode !== "creative") invAdd(targetId,1);
+    mined++;
+    for (const [dx,dy,dz] of neighbors){
+      const nx=x+dx, ny=y+dy, nz=z+dz;
+      const key = nx+","+ny+","+nz;
+      if (seen.has(key) || blockAt(nx,ny,nz) !== targetId) continue;
+      seen.add(key);
+      queue.push([nx,ny,nz]);
+    }
+  }
+}
 function breakBlock(){
   if (gameMode === "spectator") return;
   const hit = raycastVoxel(reachDist);
   if (!hit) return;
-  setBlock(hit.x, hit.y, hit.z, BLOCK.AIR, true);
-  if (gameMode !== "creative") invAdd(hit.id, 1);
+  if (isModOn("veinminer") && VEIN_MINER_IDS.has(hit.id)){
+    veinMine(hit.x, hit.y, hit.z, hit.id);
+  } else {
+    setBlock(hit.x, hit.y, hit.z, BLOCK.AIR, true);
+    if (gameMode !== "creative") invAdd(hit.id, 1);
+  }
   renderHotbar();
   sfxBreak();
 }
@@ -1959,7 +2109,7 @@ function toggleInventory(){
   else openInventory();
 }
 /* ---------- 创造模式物品栏 ---------- */
-let creativeOpen = false, creativeReturnTo = "game", creativeCat = "全部";
+let creativeOpen = false, creativeReturnTo = "game", creativeCat = "全部", creativeQuery = "";
 
 function openCreative(fromPause){
   if (!gameRunning || creativeOpen) return;
@@ -1996,7 +2146,9 @@ function renderCreative(){
   });
   BLOCK_LIST.forEach((b,i)=>{
     const id = BLOCK[b[0]];
+    const blockName = BLOCK_NAMES[id];
     if (creativeCat !== "全部" && b[3] !== creativeCat) return;
+    if (creativeQuery && !blockName.toLowerCase().includes(creativeQuery.trim().toLowerCase())) return;
     const slot = document.createElement("div");
     slot.className = "mc-slot";
     slot.innerHTML = '<img class="icon" src="'+blockIconDataURL(id)+'">';
@@ -2019,7 +2171,8 @@ const RECIPES = [
   { out:{ id:BLOCK.FURNACE, count:1 }, need:[[BLOCK.COBBLE,8]] },
   { out:{ id:BLOCK.CHEST, count:1 }, need:[[BLOCK.PLANK,8]] },
   { out:{ id:BLOCK.BOOKSHELF, count:1 }, need:[[BLOCK.PLANK,6]] },
-  { out:{ id:BLOCK.GLASS, count:2 }, need:[[BLOCK.SAND,2]] }
+  { out:{ id:BLOCK.GLASS, count:2 }, need:[[BLOCK.SAND,2]] },
+  { out:{ id:BLOCK.LIQUID_GLASS, count:1 }, need:[[BLOCK.GLASS,1]] }
 ];
 
 function openCrafting(fromPause){
@@ -2264,7 +2417,9 @@ const BUILTIN_MODS = [
   { id:"fps",         icon:"▦", name:"FPS 显示", version:"1.0", author:"Block Realm", desc:"左上角显示实时帧率", enabled:false, builtin:true },
   { id:"sprint",      icon:"»", name:"疾跑",     version:"1.0", author:"Block Realm", desc:"移动速度提升约 60%", enabled:false, builtin:true },
   { id:"longreach",   icon:"✋", name:"超长手臂", version:"1.0", author:"Block Realm", desc:"挖放方块距离 5 → 8 格", enabled:false, builtin:true },
-  { id:"infinite",    icon:"∞", name:"无限物品", version:"1.0", author:"Block Realm", desc:"放置方块不消耗背包物品", enabled:false, builtin:true }
+  { id:"infinite",    icon:"∞", name:"无限物品", version:"1.0", author:"Block Realm", desc:"放置方块不消耗背包物品", enabled:false, builtin:true },
+  { id:"veinminer",   icon:"⛏", name:"连锁采集", version:"1.0", author:"Block Realm", desc:"挖掘相连的矿石或原木时，自动挖掉同类方块，最多 32 个", enabled:false, builtin:true },
+  { id:"softlight",   icon:"☀", name:"柔和光影", version:"1.0", author:"Block Realm", desc:"优化阳光、曝光和天空雾化，画面更通透，低配机可运行", enabled:false, builtin:true }
 ];
 let mods = loadMods();
 function loadMods(){
@@ -2358,8 +2513,17 @@ function closeMods(){
 }
 function applyMods(){
   reachDist = isModOn("longreach") ? 8 : REACH;
-  if (hemiLight) hemiLight.intensity = isModOn("nightvision") ? 2.2 : 0.9;
-  if (scene && scene.background) scene.background.setHex(isModOn("nightvision") ? 0x9fc4d8 : 0x87b8e6);
+  const softLight = isModOn("softlight");
+  const nightVision = isModOn("nightvision");
+  const skyColor = nightVision ? 0x9fc4d8 : (softLight ? 0x9ec7e8 : 0x87b8e6);
+  if (hemiLight) hemiLight.intensity = nightVision ? 2.2 : (softLight ? 1.08 : 0.9);
+  if (sunLight) sunLight.intensity = softLight ? 1.05 : 0.75;
+  if (renderer){
+    renderer.toneMapping = softLight ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping;
+    renderer.toneMappingExposure = softLight ? 1.08 : 1;
+  }
+  if (scene && scene.background) scene.background.setHex(skyColor);
+  if (scene && scene.fog) scene.fog.color.setHex(skyColor);
   const fpsEl = document.getElementById("fps-counter");
   if (fpsEl) fpsEl.style.display = isModOn("fps") ? "block" : "none";
 }
