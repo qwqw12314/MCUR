@@ -5,7 +5,7 @@
 ## 在线运行
 
 - 在线游玩：https://mc.mlmlwmc.prod.page
-- 完整源码：`voxel-block-world.html`，用浏览器直接打开即可；首次运行需要联网加载 Three.js CDN。
+- 完整源码：`voxel-block-world.html`，单文件自包含，Three.js 已内嵌，浏览器直接打开即可离线运行。
 - GitHub 原始源码：https://raw.githubusercontent.com/qwqw12314/MCUR/main/voxel-block-world.html
 
 ## 功能
@@ -20,6 +20,8 @@
 - 创造飞行：Shift / 潜行键下降，双击跳跃键切换飞行开关
 - 模组中心：连锁采集、柔和光影、创造飞行、夜视、FPS 显示、疾跑、超长手臂、无限物品
 - 液态玻璃方块；普通玻璃同样以透明材质渲染
+- 打火石：选中后点击普通方块顶面放置火焰；对准 TNT 直接引爆，炸掉周围 4 格范围
+- 浏览器不支持 WebGL 时，菜单、背包和存档逻辑仍可打开，仅 3D 画面不渲染
 
 ## 素材说明
 
